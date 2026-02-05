@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💘</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Comic Sans MS", cursive;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 25px;
+            text-align: center;
+            width: 360px;
+            max-width: 90%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 10px;
+        }
+
+        .heart {
+            font-size: 55px;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.25);
+            }
+        }
+
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 22px;
+            margin: 8px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .yes {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .yes:hover {
+            background: #ff1e4d;
+            transform: scale(1.1);
+        }
+
+        .no {
+            background: #ccc;
+        }
+
+        .funny-text {
+            margin-top: 15px;
+            color: #555;
+        }
+
+        /* FULLSCREEN VIDEO / ANIMATION OVERLAY */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            flex-direction: column;
+            padding: 10px;
+        }
+
+        /* Video container */
+        .video-container {
+            width: 90%;
+            max-width: 900px;
+            animation: zoom 0.5s ease;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        @keyframes zoom {
+            from {
+                transform: scale(0.7);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        /* Animation for YES pre-video */
+        .image-caption-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            animation: containerAnim 2.5s ease forwards;
+        }
+
+        .girl-flower {
+            width: 200px;
+            max-width: 80%;
+            animation: flowerAnim 2.5s ease forwards;
+        }
+
+        .image-caption {
+            color: #ff4d6d;
+            font-size: 36px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: captionAnim 2.5s ease forwards;
+        }
+
+        @keyframes containerAnim {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes flowerAnim {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(50px);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05) translateY(0);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes captionAnim {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Animation for NO pre-video message */
+        .single-message {
+            color: white;
+            font-size: 32px;
+            text-align: center;
+            animation: singleAnim 2s ease forwards;
+        }
+
+        @keyframes singleAnim {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .close-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .close-btn.show {
+            display: block;
+        }
+
+        /* End screen */
+        .end-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        .end-screen.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .company-logo {
+            width: 200px;
+            max-width: 80%;
+            animation: logoAnim 1s ease;
+        }
+
+        @keyframes logoAnim {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .follow-text {
+            color: #ff8000;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .thank-you-text {
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        /* Tablet and smaller */
+        @media (max-width: 768px) {
+            .card {
+                width: 340px;
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .heart {
+                font-size: 50px;
+            }
+
+            .video-container {
+                width: 95%;
+                max-width: 700px;
+            }
+
+            .video-container video {
+                max-height: 70vh;
+                border-radius: 8px;
+            }
+
+            .girl-flower {
+                width: 180px;
+            }
+
+            .image-caption {
+                font-size: 32px;
+            }
+
+            .close-btn {
+                padding: 8px 12px;
+                font-size: 16px;
+            }
+
+            .company-logo {
+                width: 160px;
+            }
+
+            .follow-text {
+                font-size: 24px;
+            }
+
+            .thank-you-text {
+                font-size: 30px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 340px;
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 20px;
+                margin-bottom: 8px;
+            }
+
+            .heart {
+                font-size: 45px;
+            }
+
+            button {
+                font-size: 15px;
+                padding: 10px 18px;
+                margin: 6px;
+            }
+
+            .funny-text {
+                font-size: 14px;
+                margin-top: 12px;
+            }
+
+            .video-container {
+                width: 98%;
+                max-width: 100%;
+            }
+
+            .video-container video {
+                max-height: 60vh;
+                border-radius: 6px;
+            }
+
+            .girl-flower {
+                width: 150px;
+                max-width: 70%;
+            }
+
+            .image-caption {
+                font-size: 26px;
+                padding: 0 10px;
+            }
+
+            .image-caption-container {
+                gap: 15px;
+            }
+
+            .single-message {
+                font-size: 22px;
+                padding: 0 15px;
+            }
+
+            .close-btn {
+                top: 10px;
+                right: 10px;
+                padding: 7px 10px;
+                font-size: 14px;
+            }
+
+            .company-logo {
+                width: 140px;
+            }
+
+            .follow-text {
+                font-size: 20px;
+                padding: 0 15px;
+            }
+
+            .thank-you-text {
+                font-size: 26px;
+            }
+        }
+
+        /* Extra small mobile */
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 18px;
+            }
+
+            .heart {
+                font-size: 40px;
+            }
+
+            button {
+                font-size: 14px;
+                padding: 8px 15px;
+            }
+
+            .girl-flower {
+                width: 130px;
+            }
+
+            .image-caption {
+                font-size: 22px;
+            }
+
+            .single-message {
+                font-size: 20px;
+            }
+
+            .company-logo {
+                width: 120px;
+            }
+
+            .follow-text {
+                font-size: 18px;
+            }
+
+            .thank-you-text {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="heart">💖</div>
+        <h1>Will You Be My Valentine?</h1>
+
+        <div class="buttons">
+            <button class="yes" onclick="handleYes()">Yes 😍</button>
+            <button class="no" id="noBtn" onmouseover="handleNoHover()" ontouchstart="handleNoHover()">No 😜</button>
+        </div>
+
+        <div class="funny-text" id="funnyText">Think carefully… 💭</div>
+    </div>
+
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay">
+        <button class="close-btn" onclick="closeOverlay()">✖</button>
+
+        <!-- Pre-animation container (for image or message) -->
+        <div id="preAnimation"></div>
+
+        <!-- Video container -->
+        <div class="video-container">
+            <video id="videoPlayer" controls autoplay></video>
+        </div>
+
+        <!-- End screen -->
+        <div class="end-screen" id="endScreen">
+            <img src="merit.png" alt="Somarjun Tech" class="company-logo">
+            <div class="follow-text">Follow The Merit Education Services</div>
+            <div class="thank-you-text">Thank You! 💕</div>
+        </div>
+    </div>
+
+    <script>
+        const YES_VIDEO = "yes.mp4";
+        const NO_VIDEO = "no.mp4";
+        const GIRL_IMG = "hero1.png";
+
+        let hoverCount = 0;
+        let msgIndex = 0;
+        const MAX_HOVER = 4;
+        const funnyMessages = [
+            "Are you sure? 😏",
+            "Stop escaping 😭",
+            "Think again 😜",
+            "Okay… watch this 😈"
+        ];
+
+        /* NO button hover */
+        function handleNoHover() {
+            if (hoverCount >= MAX_HOVER) {
+                return; // Stop moving after 4th hover
+            }
+
+            hoverCount++;
+            const btn = document.getElementById("noBtn");
+            const text = document.getElementById("funnyText");
+
+            if (hoverCount < MAX_HOVER) {
+                const maxX = window.innerWidth - btn.offsetWidth - 20;
+                const maxY = window.innerHeight - btn.offsetHeight - 20;
+                btn.style.position = "fixed";
+                btn.style.left = Math.random() * maxX + "px";
+                btn.style.top = Math.random() * maxY + "px";
+                text.innerText = funnyMessages[msgIndex % funnyMessages.length];
+                msgIndex++;
+            } else if (hoverCount === MAX_HOVER) {
+                // On 4th hover, show caption then video
+                text.innerText = funnyMessages[3]; // "Okay… watch this 😈"
+                setTimeout(() => {
+                    showNoPreVideo();
+                }, 500);
+            }
+        }
+
+        /* YES button click */
+        function handleYes() {
+            showYesPreVideo();
+        }
+
+        /* SHOW YES PRE-VIDEO ANIMATION */
+        function showYesPreVideo() {
+            const overlay = document.getElementById("overlay");
+            const pre = document.getElementById("preAnimation");
+            const video = document.getElementById("videoPlayer");
+            const endScreen = document.getElementById("endScreen");
+            const closeBtn = document.querySelector(".close-btn");
+
+            endScreen.classList.remove("show");
+            closeBtn.classList.remove("show");
+            pre.innerHTML = `
+                <div class="image-caption-container">
+                    <img src="${GIRL_IMG}" class="girl-flower">
+                    <div class="image-caption">You are mine 💕</div>
+                </div>
+            `;
+            video.style.display = "none";
+            overlay.style.display = "flex";
+
+            setTimeout(() => {
+                pre.innerHTML = "";
+                video.src = YES_VIDEO;
+                video.style.display = "block";
+                video.load();
+                video.play();
+
+                // Show end screen when video ends
+                video.onended = function () {
+                    video.style.display = "none";
+                    endScreen.classList.add("show");
+                    closeBtn.classList.add("show");
+                };
+            }, 3500); // 2.5s pre-animation
+        }
+
+        /* SHOW NO PRE-VIDEO ANIMATION */
+        function showNoPreVideo() {
+            const overlay = document.getElementById("overlay");
+            const pre = document.getElementById("preAnimation");
+            const video = document.getElementById("videoPlayer");
+            const endScreen = document.getElementById("endScreen");
+            const closeBtn = document.querySelector(".close-btn");
+
+            endScreen.classList.remove("show");
+            closeBtn.classList.remove("show");
+            pre.innerHTML = `<div class="single-message">You will be always single 😜</div>`;
+            video.style.display = "none";
+            overlay.style.display = "flex";
+
+            setTimeout(() => {
+                pre.innerHTML = "";
+                video.src = NO_VIDEO;
+                video.style.display = "block";
+                video.load();
+                video.play();
+
+                // Show end screen when video ends
+                video.onended = function () {
+                    video.style.display = "none";
+                    endScreen.classList.add("show");
+                    closeBtn.classList.add("show");
+                };
+            }, 3500); // 2.5s pre-animation
+        }
+
+        /* CLOSE OVERLAY */
+        function closeOverlay() {
+            const overlay = document.getElementById("overlay");
+            const video = document.getElementById("videoPlayer");
+            const endScreen = document.getElementById("endScreen");
+            const closeBtn = document.querySelector(".close-btn");
+
+            video.pause();
+            video.currentTime = 0;
+            video.src = "";
+            video.onended = null;
+            endScreen.classList.remove("show");
+            closeBtn.classList.remove("show");
+            overlay.style.display = "none";
+
+            // Reset and refresh the page
+            hoverCount = 0;
+            msgIndex = 0;
+            location.reload();
+        }
+    </script>
+
+</body>
+
+</html>
